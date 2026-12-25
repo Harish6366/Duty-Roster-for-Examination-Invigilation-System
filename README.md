@@ -1,79 +1,196 @@
-🎓 Duty Roster for Examination Invigilation System
-A robust Full-Stack Web Application designed to automate the scheduling of faculty for exam invigilation duties. This system replaces manual spreadsheet processes with an intelligent Auto-Allocation Algorithm that respects seniority, availability, and workload constraints.
+# 🎓 Duty Roster for Examination Invigilation System
 
-🚀 Key Features
-Role-Based Access Control (RBAC): Secure login for Admins and Faculty.
-Intelligent Auto-Assignment: Automatically assigns duties while checking:
-⛔ Seniority: Professors are exempted.
-📅 Availability: Respects blocked dates set by faculty.
-⚖️ Workload: Limits faculty to a maximum of 2 duties per day.
-⚔️ Time Conflicts: Prevents double-booking.
-Substitution Workflow: Faculty can request duty substitutions; Admins approve/reject them.
-Exam Management: Manage Exams, Blocks, Floors, and Room Capacities.
-Reporting: Auto-generate PDF reports for schedules and faculty workload.
-Real-Time Status: Automated updates for "Upcoming", "Ongoing", and "Completed" exams.
+A robust full-stack web application designed to automate the scheduling of faculty for examination invigilation duties. This system replaces manual spreadsheet-based processes with an intelligent Auto-Allocation Algorithm that considers faculty seniority, availability, workload, and scheduling constraints.
 
-🛠️ Technology Stack
-Frontend: HTML5, CSS3, Bootstrap 5, Vanilla JavaScript (ES6+).
-Backend: Node.js, Express.js.
-Database: MongoDB (Mongoose ODM).
-Authentication: JWT (JSON Web Token) & Bcrypt.js.
-Tools: VS Code, Postman, jsPDF (for reports).
+## 🚀 Key Features
 
-📋 Prerequisites
-Before running the project, ensure you have the following installed:
-Node.js (v14 or higher) - Download
-MongoDB (Locally installed or MongoDB Atlas account) - Download
-VS Code (Recommended editor).
-Live Server Extension for VS Code (Recommended for running the frontend).
+- **Role-Based Access Control (RBAC):** Secure login for Admins and Faculty.
+- **Intelligent Auto-Assignment:** Automatically assigns invigilation duties while considering:
+  - **Seniority:** Professors are exempted from invigilation duties.
+  - **Availability:** Respects blocked dates submitted by faculty.
+  - **Workload:** Limits faculty to a maximum of two duties per day.
+  - **Time Conflicts:** Prevents double-booking of faculty.
+- **Substitution Workflow:** Faculty can request duty substitutions, which Admins can approve or reject.
+- **Exam Management:** Manage examinations, blocks, floors, and room capacities.
+- **Reporting:** Generate PDF reports for examination schedules and faculty workloads.
+- **Real-Time Status:** Automatically updates examination statuses to Upcoming, Ongoing, and Completed.
 
-⚙️ Installation & Setup Steps
+## 📸 Screenshots
 
-1. Clone or Download the Project
-   Extract the project folder to your local machine.
+### 1. Secure Login Page
+![Login Page](screenshots/login.png)
 
-2. Backend Setup
-   Open the terminal and navigate to the backend folder:
-   code
-   Bash
-   cd backend
-   Install the required dependencies:
-   code
-   Bash
-   npm install
+### 2. Admin Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.png)
 
-Configure Environment Variables:
-Create a new file named .env inside the backend folder.
-Paste the following configuration inside it:
-code
-Env
+### 3. Faculty Management
+![Faculty Management](screenshots/faculty-management.png)
+
+### 4. Exam Management
+![Exam Management](screenshots/exam-management.png)
+
+### 5. Manual Duty Allocation
+![Manual Duty Allocation](screenshots/manual-assignment.png)
+
+### 6. Automatic Duty Allocation
+![Automatic Duty Allocation](screenshots/auto-allocation.png)
+
+### 7. Faculty Dashboard
+![Faculty Dashboard](screenshots/faculty-dashboard.png)
+
+
+### 8. Faculty Duty Schedule
+![Faculty Duty Schedule](screenshots/faculty-dashboard.png)
+
+
+
+### 9. Faculty Availability Updates
+![Faculty Availability Updates](screenshots/faculty-availability.png)
+
+
+### 10. Substitution Request/Status
+![Substitution Management](screenshots/sub_request.png)
+
+### 11. Substitution Management
+![Substitution Management](screenshots/substitution.png)
+
+### 12. Reports
+![Reports](screenshots/reports.png)
+
+## 🛠️ Technology Stack
+
+**Frontend**
+- HTML5
+- CSS3
+- Bootstrap 5
+- Vanilla JavaScript (ES6+)
+
+**Backend**
+- Node.js
+- Express.js
+
+**Database**
+- MongoDB
+- Mongoose ODM
+
+**Authentication & Security**
+- JSON Web Tokens (JWT)
+- Bcrypt.js
+
+**Tools & Libraries**
+- Visual Studio Code
+- Postman
+- jsPDF
+
+## 📋 Prerequisites
+
+Before running the project, ensure the following are installed:
+
+- [Node.js](https://nodejs.org/) (v14 or higher)
+- [MongoDB](https://www.mongodb.com/try/download/community) or a MongoDB Atlas account
+- [Visual Studio Code](https://code.visualstudio.com/)
+- Live Server extension for VS Code (recommended)
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Harish6366/YOUR-REPOSITORY-NAME.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd YOUR-REPOSITORY-NAME
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Install the required dependencies:
+
+```bash
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the `backend` directory and add:
+
+```env
 PORT=50002
 MONGO_URI=mongodb://localhost:27017/exam_scheduler
 JWT_SECRET=your_secret_key_here
-(Note: If using MongoDB Atlas, replace the MONGO_URI with your cloud connection string).
+```
 
-3. Run the Backend Server
-   In the backend terminal, run:
-   code
-   Bash
-   npm start
-   You should see: Server running on port 50002 and MongoDB Connected.
+**Note:** If you are using MongoDB Atlas, replace `MONGO_URI` with your MongoDB Atlas connection string.
 
-4. Frontend Setup
-   Open the project root folder in VS Code.
-   Navigate to the frontend folder.
-   Right-click on index.html and select "Open with Live Server".
-   (If you don't have Live Server, you can just open the file in Chrome, but some API features might be blocked by CORS policies).
+### 4. Start the Backend Server
 
-🖥️ Usage Guide (Test Credentials)
+Run the following command from the backend directory:
 
-Once the application is running, use the following credentials to test the system:
-👨‍💼 Administrator Login
-Email: admin@college.edu
-Password: admin123
-Capabilities: Add Faculty, Create Exams, Run Auto-Assign,Manual Assignment, Approve Substitutions, Generate Reports.
+```bash
+npm start
+```
 
-👩‍🏫 Faculty Login
-Email: faculty@college.edu (or add a new one via Admin)
-Password: password123
-Capabilities: View Schedule, Block Dates (Availability), Request Substitution.
+The server should start on port `50002`, and the terminal should indicate that MongoDB is connected.
+
+### 5. Frontend Setup
+
+Open the project root folder in VS Code.
+
+Navigate to the `frontend` directory, right-click on `index.html`, and select **Open with Live Server**.
+
+Alternatively, open `index.html` directly in your browser. Some API features may require proper CORS configuration.
+
+## 🔐 Test Credentials
+
+Use the following credentials to explore the application.
+
+### Administrator Login
+
+| Field | Value |
+|---|---|
+| Email | admin@college.edu |
+| Password | admin123 |
+
+**Admin capabilities:**
+- Add and manage faculty.
+- Create and manage examinations.
+- Run automatic duty allocation.
+- Assign duties manually.
+- Approve or reject substitution requests.
+- Generate reports.
+
+### Faculty Login
+
+| Field | Value |
+|---|---|
+| Email | faculty@college.edu |
+| Password | password123 |
+
+**Faculty capabilities:**
+- View assigned duty schedules.
+- Manage availability by blocking dates.
+- Request duty substitutions.
+
+*Note: These are demonstration credentials. Ensure demo accounts and passwords are changed or removed before deploying the application publicly.*
+
+## 🔮 Future Improvements
+
+- Enhanced scheduling and optimization algorithms.
+- Advanced faculty workload analytics.
+- Email notifications for duty assignments and substitutions.
+- Improved reporting and dashboard visualizations.
+
+## 👨‍💻 Author
+
+**Harish Naik**
+
+GitHub: [Harish6366](https://github.com/Harish6366)
